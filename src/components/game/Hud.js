@@ -16,7 +16,7 @@ export default function Hud({ height, best, catches }) {
     <div className="hud">
       <div>
         <div className="hud-height">{height} m</div>
-        <div className="hud-best">best {Math.max(best, height)} m</div>
+        <div className="hud-best">best {best} m</div>
       </div>
       <div className="hud-catches" aria-label={`${catches} quickdraws clipped`}>
         <QuickdrawIcon />

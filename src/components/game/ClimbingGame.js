@@ -121,7 +121,7 @@ export default function ClimbingGame() {
       {view && <GameCanvas engineRef={engineRef} onHud={onHud} scale={view.scale} width={view.width} />}
 
       {['play', 'falling', 'quiz', 'dropping'].includes(hud.phase) && (
-        <Hud height={hud.height} best={best} catches={hud.catches} />
+        <Hud height={hud.height} best={hud.maxHeight} catches={hud.catches} />
       )}
 
       {hud.phase === 'play' && (
