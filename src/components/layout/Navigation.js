@@ -21,6 +21,7 @@ const navLinks = [
   { href: "/team", label: "Team" },
   { href: "/#faq", label: "FAQ" },
   { href: "https://www.instagram.com/ubcclimbingclub/", label: "Instagram", external: true },
+  { href: "/game", label: "Game" },
 ];
 
 const mobileNavLinks = [
@@ -30,6 +31,7 @@ const mobileNavLinks = [
   { href: "/calendar", label: "calendar" },
   { href: "/team", label: "team" },
   { href: "/#faq", label: "faq" },
+  { href: "/game", label: "game" },
 ];
 
 export default function Navigation() {
