@@ -1,0 +1,279 @@
+.cc-game {
+  --ink: #4a2614;
+  --paper: #f6ead2;
+  --gold: #f0c45c;
+  font-family: 'Trebuchet MS', 'Avenir Next', sans-serif;
+  background: #2b1d14;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cc-game.stage {
+  position: fixed;
+  inset: 64px 0 0 0; /* tucked behind the nav's torn paper edge (nav sits on top, z-50) */
+  overflow: hidden;
+  /* UI is sized in cqh (% of screen height) so it scales with the game */
+  container-type: size;
+}
+
+.cc-game .game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* outlined cartoon text, matching the sprite's ink lines */
+.cc-game .hud-height,
+.cc-game .hud-best,
+.cc-game .card h1 {
+  color: #fff8ea;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.22em var(--ink);
+  font-weight: bold;
+}
+
+.cc-game .hud {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  /* extra top padding clears the nav's torn edge that overlaps the stage */
+  padding: calc(36px + 1.8cqh) 2.4cqh 1.8cqh;
+  pointer-events: none;
+}
+
+.cc-game .hud-height {
+  font-size: 3.9cqh;
+  line-height: 1.1;
+}
+
+.cc-game .hud-best {
+  font-size: 1.92cqh;
+  color: var(--gold);
+  -webkit-text-stroke-width: 0.25em;
+}
+
+
+
+
+
+
+.cc-game .pads {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  display: flex;
+}
+
+.cc-game .pad {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2.4cqh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* only show the arrow hints on touch devices */
+.cc-game .pad span {
+  display: none;
+  font-size: 4.8cqh;
+  color: rgba(74, 38, 20, 0.35);
+}
+@media (hover: none) {
+  .cc-game .pad span {
+    display: block;
+  }
+}
+
+.cc-game .overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(43, 29, 20, 0.45);
+}
+
+.cc-game .card {
+  width: min(80%, 48cqh);
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  padding: 3cqh 2.4cqh;
+  text-align: center;
+  color: var(--ink);
+}
+
+.cc-game .card h1 {
+  margin: 0 0 1.8cqh;
+  font-size: 5.1cqh;
+  color: var(--gold);
+  -webkit-text-stroke-width: 0.18em;
+}
+
+.cc-game .card p {
+  margin: 0.9cqh 0;
+  font-size: 2.28cqh;
+  font-weight: bold;
+}
+
+.cc-game .card .hint {
+  font-size: 1.8cqh;
+  opacity: 0.6;
+  font-weight: normal;
+}
+
+.cc-game .start-btn {
+  margin-top: 2.4cqh;
+  font: inherit;
+  font-size: 2.7cqh;
+  font-weight: bold;
+  color: var(--ink);
+  background: var(--gold);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 1.2cqh 3.6cqh;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.cc-game .start-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+/* ---------- catches counter ---------- */
+
+.cc-game .hud-catches {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqh;
+  font-size: 2.6cqh;
+  font-weight: bold;
+  color: #fff8ea;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.22em var(--ink);
+}
+
+.cc-game .qd-icon {
+  height: 4.2cqh;
+  width: auto;
+}
+
+/* ---------- trivia popup ---------- */
+.cc-game .card.quiz {
+  width: min(88%, 58cqh);
+}
+
+.cc-game .quiz-sub {
+  font-weight: normal !important;
+  opacity: 0.8;
+}
+
+.cc-game .card p.quiz-q {
+  margin: 2cqh 0 1.6cqh;
+  font-size: 2.6cqh;
+}
+
+.cc-game .quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1cqh;
+}
+
+.cc-game .quiz-opt {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqh;
+  text-align: left;
+  font: inherit;
+  font-size: 2.1cqh;
+  font-weight: bold;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 1.1cqh 1.6cqh;
+  cursor: pointer;
+}
+.cc-game .quiz-opt:hover:not(:disabled) {
+  background: #fdf0d2;
+}
+.cc-game .quiz-opt:disabled {
+  cursor: default;
+}
+.cc-game .quiz-opt.right {
+  background: #c9ecd6;
+}
+.cc-game .quiz-opt.wrong {
+  background: #f6c9c4;
+}
+
+.cc-game .quiz-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 3cqh;
+  height: 3cqh;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  font-size: 1.7cqh;
+}
+
+.cc-game .card p.quiz-result {
+  margin-top: 2cqh;
+  font-size: 2.4cqh;
+}
+.cc-game .quiz-result.right {
+  color: #2f7a4b;
+}
+.cc-game .quiz-result.wrong {
+  color: #b2352a;
+}
+
+/* typed-answer questions */
+.cc-game .quiz-typed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqh;
+}
+
+.cc-game .quiz-input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 2.4cqh;
+  font-weight: bold;
+  text-align: center;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 1.2cqh 1.6cqh;
+  outline: none;
+}
+.cc-game .quiz-input:focus {
+  box-shadow: 0 0 0 3px var(--gold);
+}
+.cc-game .quiz-input.right {
+  background: #c9ecd6;
+}
+.cc-game .quiz-input.wrong {
+  background: #f6c9c4;
+}
+.cc-game .quiz-submit {
+  margin-top: 0.4cqh;
+}
+.cc-game .quiz-submit:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cc-game .card p.quiz-answer {
+  margin-top: 0;
+  font-size: 2.1cqh;
+}
