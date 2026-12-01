@@ -27,6 +27,8 @@ const CLIP_REACH = 70; // how far sideways the climber can reach to clip
 const DROP_TIME = 1.3; // seconds of falling before the game-over screen
 
 const TILE_H = 1200; // height of the seamless rock texture
+// how fast the game gets harder: 1 = original pace, lower = ramps up more slowly
+const DIFFICULTY_RAMP = 0.6;
 
 /**
  * @param {object} opts
@@ -166,18 +168,18 @@ export function createEngine({ frames, onHud }) {
     const big = Math.random() < 0.25 + Math.min(playTime / 40, 0.35);
     const r = big ? rand(26, 40) : rand(13, 22);
     // some rocks aim near the player so you can't just sit still (more over time)
-    const aimed = Math.random() < 0.4 + Math.min(playTime / 100, 0.25);
+    const aimed = Math.random() < 0.32 + Math.min(playTime / 120, 0.2);
     const x = aimed ? player.x + rand(-60, 60) : rand(r, W - r);
     rocks.push({
       x: Math.max(r, Math.min(W - r, x)),
       y: -r - 60,
       r,
       pts: blob(8 + ((Math.random() * 4) | 0), r, 0.75, 1.1),
-      vy: rand(190, 270) + Math.min(playTime * 6, 360),
+      vy: rand(180, 250) + Math.min(playTime * 4.5, 280),
       vx: rand(-25, 25) * (1 + Math.min(playTime / 30, 1.5)),
       rot: rand(0, 6.28),
       vr: rand(-3, 3),
-      warn: Math.max(0.4, 0.7 - playTime * 0.006), // less warning time as you go
+      warn: Math.max(0.5, 0.8 - playTime * 0.005), // less warning time as you go
       shade: rand(0.85, 1.1),
     });
   }
@@ -191,7 +193,7 @@ export function createEngine({ frames, onHud }) {
   function update(dt) {
     time += dt;
     if (phase === 'play') {
-      playTime += dt;
+      playTime += dt * DIFFICULTY_RAMP;
       speed = 75 + Math.min(playTime * 4, 150);
     }
     const climb = phase === 'title' ? 40 : phase === 'play' ? speed : 0;
@@ -265,10 +267,10 @@ export function createEngine({ frames, onHud }) {
     if (spawnTimer <= 0) {
       spawnRock();
       // extra simultaneous rocks kick in early and keep ramping
-      if (playTime > 10 && Math.random() < Math.min(0.15 + (playTime - 10) / 60, 0.6)) spawnRock();
-      if (playTime > 35 && Math.random() < Math.min((playTime - 35) / 80, 0.35)) spawnRock();
+      if (playTime > 15 && Math.random() < Math.min(0.1 + (playTime - 15) / 75, 0.45)) spawnRock();
+      if (playTime > 45 && Math.random() < Math.min((playTime - 45) / 100, 0.25)) spawnRock();
       // wider screens get proportionally more rocks so the challenge stays the same
-      spawnTimer = (Math.max(0.22, 1.0 - playTime * 0.03) * rand(0.7, 1.2) * BASE_W) / W;
+      spawnTimer = (Math.max(0.3, 1.1 - playTime * 0.024) * rand(0.7, 1.2) * BASE_W) / W;
     }
     moveRocks(dt);
 
