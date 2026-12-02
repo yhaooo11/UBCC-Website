@@ -3,9 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { isTypedAnswerCorrect } from './engine/trivia';
 
+const LEVEL_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
+
 /**
- * Shown after the rope catches a fall. Get it right and the quickdraw stays
- * clipped; get it wrong and it comes out. Either way you carry on climbing.
+ * Shown after the rope catches a fall. Get it right and you unclip that
+ * quickdraw and carry on climbing; get it wrong and it rips out, dropping you
+ * to the next quickdraw down (or off the wall if it was your last one).
  *
  * Questions are either multiple choice (`wrong` decoys) or typed (`accept` list).
  */
@@ -26,6 +29,7 @@ export default function QuizOverlay({ question, catchesLeft, onDone }) {
   const [text, setText] = useState(''); // typed answer
   const [result, setResult] = useState(null); // null until answered, then true/false
   const answered = result !== null;
+  const lastDraw = catchesLeft <= 1; // a wrong answer with this one gone means nothing catches you
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -64,7 +68,10 @@ export default function QuizOverlay({ question, catchesLeft, onDone }) {
     <div className="overlay">
       <div className="card quiz">
         <h1>Caught!</h1>
-        <p className="quiz-sub">Your quickdraw held. Get this right to keep it clipped.</p>
+        <p className="quiz-sub">Right: unclip and climb on. Wrong: this quickdraw rips.</p>
+        {LEVEL_NAMES[question.level] && (
+          <span className={`quiz-level level-${question.level}`}>{LEVEL_NAMES[question.level]}</span>
+        )}
         <p className="quiz-q">{question.q}</p>
 
         {typed ? (
@@ -108,11 +115,15 @@ export default function QuizOverlay({ question, catchesLeft, onDone }) {
         {answered && (
           <>
             <p className={`quiz-result ${result ? 'right' : 'wrong'}`}>
-              {result ? 'Correct! Your quickdraw stays clipped.' : 'Not quite, that quickdraw comes out.'}
+              {result
+                ? 'Correct! You unclip and keep climbing.'
+                : lastDraw
+                  ? 'Wrong! That was your last quickdraw…'
+                  : 'Wrong! The quickdraw rips and you fall to the next one.'}
             </p>
             {typed && !result && <p className="quiz-answer">The answer was: {question.answer}</p>}
             <button className="start-btn" onClick={() => onDone(result)} autoFocus>
-              Keep climbing
+              {result ? 'Keep climbing' : lastDraw ? 'Fall' : 'Fall to the next quickdraw'}
             </button>
           </>
         )}

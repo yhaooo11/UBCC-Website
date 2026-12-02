@@ -5,7 +5,7 @@ import GameCanvas from './GameCanvas';
 import Hud from './Hud';
 import Overlay from './Overlay';
 import QuizOverlay from './QuizOverlay';
-import { createTriviaDeck } from './engine/trivia';
+import { createTriviaDeck, levelFor } from './engine/trivia';
 import { H } from './engine/engine';
 
 const BEST_KEY = 'cc_best';
@@ -64,8 +64,11 @@ export default function ClimbingGame() {
   const phaseRef = useRef('title');
 
   const onHud = useCallback((next) => {
-    // the rope just caught a fall: pull a fresh trivia question
-    if (next.phase === 'quiz' && phaseRef.current !== 'quiz') setQuestion(nextQuestion.current());
+    // the rope just caught a fall: pull a fresh trivia question, harder the
+    // longer this run has been going
+    if (next.phase === 'quiz' && phaseRef.current !== 'quiz') {
+      setQuestion(nextQuestion.current(levelFor(engineRef.current?.playSeconds ?? 0)));
+    }
     phaseRef.current = next.phase;
     setHud(next);
     if (next.phase === 'over') {
@@ -147,7 +150,9 @@ export default function ClimbingGame() {
           lines={[
             'Climb as high as you can and dodge the falling rocks',
             'Pass close to bolts to clip a quickdraw',
-            'If a rock hits you, your highest quickdraw catches you: get the climbing question wrong and it comes out',
+            'If a rock hits you, your highest quickdraw catches you and you get a climbing question',
+            'Right: unclip and keep climbing. Wrong: it rips and you fall to the next quickdraw',
+            'The longer you climb, the harder the questions get',
             'Hit with no quickdraws clipped = game over',
             '← → or A / D · hold left / right on touch',
           ]}
@@ -159,7 +164,7 @@ export default function ClimbingGame() {
       {hud.phase === 'over' && (
         <Overlay
           title="Rockfall!"
-          lines={['A rock got you with no quickdraw to catch you!', `You climbed ${hud.maxHeight} m`, `Best: ${best} m`]}
+          lines={['You ran out of quickdraws to catch you!', `You climbed ${hud.maxHeight} m`, `Best: ${best} m`]}
           buttonLabel="Climb again"
           onStart={start}
         />

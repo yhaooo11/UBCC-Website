@@ -125,16 +125,23 @@ export function createEngine({ frames, onHud }) {
     boltGap -= dy;
   }
 
-  // React calls this once the trivia question has been answered
+  // React calls this once the trivia question has been answered.
+  // Either way the quickdraw that caught you is used up (and its bolt can't be
+  // re-clipped). Right: unclip it and climb on from here. Wrong: it rips out and
+  // you fall to the next quickdraw down, or off the wall if there isn't one.
   function answerQuiz(correct) {
     if (phase !== 'quiz') return;
-    if (!correct && caughtBy) {
-      // wrong answer: that quickdraw comes out, and the bolt can't be re-clipped
+    if (caughtBy) {
       caughtBy.clipped = false;
       caughtBy.stripped = true;
       burst(caughtBy.x, caughtBy.y + 20, 10, '#eef2f4');
     }
     caughtBy = null;
+    if (!correct) {
+      if (clippedCount() > 0) startFall();
+      else startDrop();
+      return;
+    }
     phase = 'play';
     rocks = [];
     spawnTimer = 1.0; // a moment to get going again
@@ -584,6 +591,10 @@ export function createEngine({ frames, onHud }) {
     draw,
     get phase() {
       return phase;
+    },
+    // real seconds spent climbing this run (drives trivia difficulty)
+    get playSeconds() {
+      return playTime / DIFFICULTY_RAMP;
     },
   };
 }
