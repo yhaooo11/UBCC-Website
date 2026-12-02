@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { isTypedAnswerCorrect } from './engine/trivia';
 
-const LEVEL_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Very hard' };
+const LEVEL_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
 
 /**
  * Shown after the rope catches a fall. Get it right and you unclip that
