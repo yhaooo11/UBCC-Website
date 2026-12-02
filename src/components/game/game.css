@@ -277,3 +277,25 @@
   margin-top: 0;
   font-size: 2.1cqh;
 }
+
+/* trivia difficulty badge */
+.cc-game .quiz-level {
+  display: inline-block;
+  margin-top: 0.8cqh;
+  padding: 0.3cqh 1.2cqh;
+  border-radius: 999px;
+  font-size: 1.6cqh;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2px solid #3e3431;
+}
+.cc-game .quiz-level.level-1 {
+  background: #c9ecd6;
+}
+.cc-game .quiz-level.level-2 {
+  background: #fde3a7;
+}
+.cc-game .quiz-level.level-3 {
+  background: #f6c9c4;
+}
