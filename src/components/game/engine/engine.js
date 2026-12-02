@@ -100,6 +100,9 @@ export function createEngine({ frames, onHud }) {
   // a rock hit you but the rope catches you: fall back to the last quickdraw
   function startFall() {
     caughtBy = highestClipped();
+    // every bolt above the quickdraw that catches you is one you fall past:
+    // you can clip it again on the way back up
+    for (const bolt of bolts) if (bolt.y < caughtBy.y) bolt.stripped = false;
     phase = 'falling';
     keys.left = keys.right = false;
     player.vx = 0;
@@ -126,9 +129,10 @@ export function createEngine({ frames, onHud }) {
   }
 
   // React calls this once the trivia question has been answered.
-  // Either way the quickdraw that caught you is used up (and its bolt can't be
-  // re-clipped). Right: unclip it and climb on from here. Wrong: it rips out and
-  // you fall to the next quickdraw down, or off the wall if there isn't one.
+  // Either way the quickdraw that caught you is used up. Right: unclip it and
+  // climb on from here (that bolt can't be clipped again until you fall past it).
+  // Wrong: it rips out and you fall to the next quickdraw down, or off the wall
+  // if there isn't one; you can re-clip every bolt you fell past.
   function answerQuiz(correct) {
     if (phase !== 'quiz') return;
     if (caughtBy) {

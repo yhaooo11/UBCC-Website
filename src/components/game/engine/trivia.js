@@ -5,7 +5,7 @@
 //   typed answer:    { q, answer, accept: [...] } (answer is what we show as correct;
 //                    accept lists every spelling we'll take, matched loosely)
 //
-// Every question has a level: 1 = easy, 2 = medium, 3 = hard, 4 = very hard. The longer you've
+// Every question has a level: 1 = easy, 2 = medium, 3 = hard. The longer you've
 // been climbing, the harder the questions get (see levelFor).
 
 export const TRIVIA = [
@@ -118,14 +118,13 @@ export const TRIVIA = [
 
   // =================== level 3: hard ===================
   // ---- typed ----
-  { level: 3, q: 'Who led the first ascent of The Nose on El Capitan, in 1958? (surname is fine)', answer: 'Warren Harding', accept: ['harding', 'warren harding'] },
-  { level: 3, q: 'Who led the 1957 first ascent of Half Dome’s Regular Northwest Face? (surname is fine)', answer: 'Royal Robbins', accept: ['robbins', 'royal robbins'] },
-  { level: 3, q: 'Who made the first ascent of the Matterhorn, in 1865? (surname is fine)', answer: 'Edward Whymper', accept: ['whymper', 'edward whymper'] },
-  { level: 3, q: 'Who reached the summit of Nanga Parbat alone on its first ascent in 1953? (surname is fine)', answer: 'Hermann Buhl', accept: ['buhl', 'hermann buhl'] },
-  { level: 3, q: 'Which 8,000 m peak is nicknamed the “Killer Mountain”?', answer: 'Nanga Parbat', accept: ['nanga parbat'] },
   { level: 3, q: 'Chouinard Equipment was reborn in 1989 as which climbing gear company?', answer: 'Black Diamond', accept: ['black diamond', 'black diamond equipment', 'bd'] },
-  { level: 3, q: 'Which Oregon crag is called the birthplace of American sport climbing?', answer: 'Smith Rock', accept: ['smith rock', 'smith', 'smith rock state park'] },
   // ---- multiple choice ----
+  { level: 3, q: 'Who led the first ascent of The Nose on El Capitan, in 1958?', answer: 'Warren Harding', wrong: ['Royal Robbins', 'Yvon Chouinard', 'John Muir'] },
+  { level: 3, q: 'Who led the 1957 first ascent of Half Dome’s Regular Northwest Face?', answer: 'Royal Robbins', wrong: ['Warren Harding', 'Alex Honnold', 'Tommy Caldwell'] },
+  { level: 3, q: 'Who made the first ascent of the Matterhorn, in 1865?', answer: 'Edward Whymper', wrong: ['Edmund Hillary', 'George Mallory', 'Reinhold Messner'] },
+  { level: 3, q: 'Which 8,000 m peak is nicknamed the “Killer Mountain”?', answer: 'Nanga Parbat', wrong: ['Mount Everest', 'Lhotse', 'Cho Oyu'] },
+  { level: 3, q: 'Which Oregon crag is called the birthplace of American sport climbing?', answer: 'Smith Rock', wrong: ['Red River Gorge', 'Joshua Tree', 'Rifle'] },
   { level: 3, q: 'What does ATC stand for, as in the Black Diamond belay device?', answer: 'Air Traffic Controller', wrong: ['Auto Tube Clutch', 'Assisted Tension Control', 'All-Terrain Clamp'] },
   { level: 3, q: 'Which country’s expedition made the first ascent of K2, in 1954?', answer: 'Italy', wrong: ['United States', 'United Kingdom', 'Switzerland'] },
   { level: 3, q: 'In what year was K2 first climbed in winter?', answer: '2021', wrong: ['1988', '2005', '2013'] },
@@ -137,29 +136,38 @@ export const TRIVIA = [
   { level: 3, q: 'A V10 boulder is about which Font grade?', answer: '7C+', wrong: ['6C', '7A', '8B'] },
   { level: 3, q: 'Chris Sharma’s famous 2006 deep water solo is on an arch in Mallorca called what?', answer: 'Es Pontàs', wrong: ['La Rambla', 'Es Vedrà', 'Action Directe'] },
   { level: 3, q: 'Who made the first free ascent of the Salathé Wall on El Capitan, in 1988?', answer: 'Todd Skinner and Paul Piana', wrong: ['Tommy Caldwell and Beth Rodden', 'Royal Robbins and Tom Frost', 'Lynn Hill and John Long'] },
-  { level: 3, q: 'Which route did Jean-Baptiste Tribout free at Smith Rock in 1986, the first 5.14 in the US?', answer: 'To Bolt or Not to Be', wrong: ['Just Do It', 'Chain Reaction', 'Scarface'] },
-  { level: 2, q: 'Cerro Torre and Fitz Roy are in which region?', answer: 'Patagonia', wrong: ['The Andes of Peru', 'The Karakoram', 'The Dolomites'] },
-
-  // =================== level 4: very hard ===================
-  // ---- typed ----
-  { level: 4, q: 'Adam Ondra’s 2012 route in Flatanger, the first 9b+, is called what?', answer: 'Change', accept: ['change'] },
-  { level: 4, q: 'Who made the first ascent of Burden of Dreams, the first V17 boulder, in 2016? (surname is fine)', answer: 'Nalle Hukkataival', accept: ['hukkataival', 'nalle hukkataival', 'nalle'] },
-  { level: 4, q: 'Which route at Céüse, freed by Chris Sharma in 2001, is often called the first 9a+?', answer: 'Realization (Biographie)', accept: ['realization', 'realisation', 'biographie'] },
-  { level: 4, q: 'What was the last of the fourteen 8,000 m peaks to be climbed, in 1964?', answer: 'Shishapangma', accept: ['shishapangma', 'shisha pangma', 'xixabangma', 'gosainthan'] },
-  { level: 4, q: 'What is the name of Tommy Caldwell’s 2017 memoir?', answer: 'The Push', accept: ['push', 'the push'] },
-  { level: 4, q: 'Which bouldering grade scale (B1–B3) did John Gill create?', answer: 'The B-scale', accept: ['b scale', 'bscale', 'b'] },
-  { level: 4, q: 'Which Italian climber infamously bolted the Compressor Route on Cerro Torre in 1970? (surname is fine)', answer: 'Cesare Maestri', accept: ['maestri', 'cesare maestri'] },
-  // ---- multiple choice ----
-  { level: 4, q: 'Who was the first woman to climb a 9b (5.15b), in 2017?', answer: 'Angela Eiter', wrong: ['Margo Hayes', 'Laura Rogora', 'Janja Garnbret'] },
-  { level: 4, q: 'Which future author of “Seven Years in Tibet” was on the first ascent of the Eiger north face in 1938?', answer: 'Heinrich Harrer', wrong: ['Anderl Heckmair', 'Hermann Buhl', 'Toni Kurz'] },
-  { level: 4, q: 'Which ascent is usually said to end the “Golden Age of Alpinism”?', answer: 'The Matterhorn, 1865', wrong: ['Mont Blanc, 1786', 'The Eiger north face, 1938', 'Everest, 1953'] },
-  { level: 4, q: 'Roughly how long did Alex Honnold’s 2017 free solo of Freerider take?', answer: 'About 4 hours', wrong: ['About 1 hour', 'About 12 hours', 'About 2 days'] },
-  { level: 4, q: 'In 2023 Kristin Harila and Tenjen Sherpa climbed all fourteen 8,000 m peaks in about how long?', answer: '92 days', wrong: ['6 months', '1 year', '45 days'] },
-  { level: 4, q: 'How steep is a standard competition speed climbing wall?', answer: 'Overhanging by 5°', wrong: ['Exactly vertical', 'Overhanging by 15°', 'Overhanging by 30°'] },
-  { level: 4, q: 'What is the highest fall factor possible in normal lead climbing?', answer: '2', wrong: ['1', '0.5', '4'] },
-  { level: 4, q: 'What is the usual minimum closed-gate strength (major axis) for a climbing carabiner?', answer: '20 kN', wrong: ['5 kN', '10 kN', '50 kN'] },
-  { level: 4, q: 'What does the French name behind “UIAA” mean in English?', answer: 'International Union of Alpinist Associations', wrong: ['International Union of Alpine Athletes', 'United International Alpine Academy', 'Universal Institute of Alpine Avalanches'] },
-  { level: 4, q: 'A French grade of 9a is about which Yosemite grade?', answer: '5.14d', wrong: ['5.13d', '5.14b', '5.15b'] },
+  { level: 3, q: 'Who was the first woman to climb a 9b (5.15b), in 2017?', answer: 'Angela Eiter', wrong: ['Margo Hayes', 'Laura Rogora', 'Janja Garnbret'] },
+  { level: 3, q: 'Which future author of “Seven Years in Tibet” was on the first ascent of the Eiger north face in 1938?', answer: 'Heinrich Harrer', wrong: ['Edmund Hillary', 'Reinhold Messner', 'Jon Krakauer'] },
+  { level: 3, q: 'Roughly how long did Alex Honnold’s 2017 free solo of Freerider take?', answer: 'About 4 hours', wrong: ['About 1 hour', 'About 12 hours', 'About 2 days'] },
+  { level: 3, q: 'How steep is a standard competition speed climbing wall?', answer: 'Overhanging by 5°', wrong: ['Exactly vertical', 'Overhanging by 15°', 'Overhanging by 30°'] },
+  { level: 3, q: 'What is the highest fall factor possible in normal lead climbing?', answer: '2', wrong: ['1', '0.5', '4'] },
+  // =================== Squamish & Chris Sharma ===================
+  // ---- easy ----
+  { level: 1, q: 'Squamish is in which Canadian province?', answer: 'British Columbia', accept: ['british columbia', 'bc', 'b c'] },
+  { level: 1, q: 'What is the giant granite dome towering over Squamish called?', answer: 'The Stawamus Chief', accept: ['chief', 'stawamus chief', 'the chief'] },
+  { level: 1, q: 'What type of rock is Squamish famous for?', answer: 'Granite', wrong: ['Limestone', 'Sandstone', 'Basalt'] },
+  { level: 1, q: 'Why is summer the main climbing season in Squamish?', answer: 'The rest of the year is very rainy', wrong: ['The Chief is closed in winter', 'It’s too hot in spring', 'The rock is covered in ice for 6 months'] },
+  { level: 1, q: 'Chris Sharma helped make which ropeless style famous on the sea cliffs of Mallorca?', answer: 'Deep water soloing', wrong: ['Speed climbing', 'Ice climbing', 'Aid climbing'] },
+  { level: 1, q: 'Which country is Chris Sharma from?', answer: 'United States', wrong: ['Spain', 'Canada', 'France'] },
+  // ---- medium ----
+  { level: 2, q: 'Which scenic highway runs past the Chief, from Vancouver to Whistler?', answer: 'The Sea-to-Sky Highway', wrong: ['The Trans-Canada Highway', 'The Icefields Parkway', 'The Pacific Coast Highway'] },
+  { level: 2, q: 'Which crag area right in town is Squamish’s go-to spot for short trad and sport routes?', answer: 'The Smoke Bluffs', wrong: ['The Buttermilks', 'The Gunks', 'Skaha Bluffs'] },
+  { level: 2, q: 'Which classic multi-pitch route climbs straight up the middle of the Chief’s main face?', answer: 'The Grand Wall', wrong: ['The Nose', 'Freerider', 'Astroman'] },
+  { level: 2, q: 'Squamish sits at the head of which ocean inlet?', answer: 'Howe Sound', wrong: ['Puget Sound', 'Burrard Inlet', 'Desolation Sound'] },
+  { level: 2, q: 'Roughly how tall is the Stawamus Chief above the water?', answer: 'About 700 m', wrong: ['About 150 m', 'About 1,500 m', 'About 3,000 m'] },
+  { level: 2, q: 'How many summits (peaks) does the Stawamus Chief have?', answer: '3', wrong: ['1', '2', '5'] },
+  { level: 2, q: 'Which Californian beach town did Chris Sharma grow up in?', answer: 'Santa Cruz', wrong: ['San Diego', 'Malibu', 'Bishop'] },
+  { level: 2, q: 'Chris Sharma’s climbing gym, Sharma Climbing, is in which city?', answer: 'Barcelona', wrong: ['Madrid', 'Santa Cruz', 'Boulder'] },
+  { level: 2, q: 'Realization (Biographie), Sharma’s famous 2001 first ascent at Céüse, is in which country?', answer: 'France', wrong: ['Spain', 'Italy', 'Switzerland'] },
+  { level: 2, q: 'Which 2007 climbing film follows Chris Sharma around the world looking for new lines?', answer: 'King Lines', wrong: ['Free Solo', 'The Dawn Wall', 'Valley Uprising'] },
+  { level: 2, q: 'What is Chris Sharma’s famous boulder problem in the Buttermilks near Bishop, California?', answer: 'The Mandala', wrong: ['Midnight Lightning', 'Dreamtime', 'Burden of Dreams'] },
+  // ---- hard ----
+  { level: 3, q: 'What is the name of Chris Sharma’s famous 2005 sport route in Squamish, one of Canada’s hardest at the time?', answer: 'Dreamcatcher', wrong: ['Cobra Crack', 'Realization', 'Jumbo Love'] },
+  { level: 3, q: 'Who made the first ascent of Cobra Crack, Squamish’s famous hard finger crack, in 2006?', answer: 'Sonnie Trotter', wrong: ['Chris Sharma', 'Tommy Caldwell', 'Alex Honnold'] },
+  { level: 3, q: 'What is the name of the famous crack pitch on the Grand Wall in Squamish?', answer: 'The Split Pillar', wrong: ['The Harding Slot', 'The Great Roof', 'The Stovelegs'] },
+  { level: 3, q: 'Which Chris Sharma route on Clark Mountain, California, was the first 9b (5.15b) in the US, in 2008?', answer: 'Jumbo Love', wrong: ['Dreamcatcher', 'La Dura Dura', 'Es Pontàs'] },
+  { level: 3, q: 'Which 9b+ in Oliana, Spain, did Sharma and Adam Ondra project side by side, with Ondra sending first in 2013?', answer: 'La Dura Dura', wrong: ['Silence', 'Change', 'First Round First Minute'] },
+  { level: 3, q: 'Which 9b in Margalef, Spain, did Chris Sharma first climb in 2011?', answer: 'First Round First Minute', wrong: ['La Rambla', 'Action Directe', 'Biographie'] },
 ];
 
 // lower-case, strip accents and punctuation, collapse spaces, drop filler words
@@ -189,7 +197,7 @@ export function isTypedAnswerCorrect(question, typed) {
 // gradually: a few easier questions still slip in after each step up.
 // Each step up starts at this many seconds; after it, about 1 in 5 questions
 // is still from the level below.
-const LEVEL_STARTS = [0, 30, 70, 120]; // easy, medium, hard, very hard
+const LEVEL_STARTS = [0, 35, 85]; // easy, medium, hard
 export function levelFor(seconds) {
   let level = 1;
   LEVEL_STARTS.forEach((t, i) => {

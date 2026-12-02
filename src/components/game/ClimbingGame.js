@@ -152,6 +152,7 @@ export default function ClimbingGame() {
             'Pass close to bolts to clip a quickdraw',
             'If a rock hits you, your highest quickdraw catches you and you get a climbing question',
             'Right: unclip and keep climbing. Wrong: it rips and you fall to the next quickdraw',
+            'You can re-clip any bolt you fall past on your way back up',
             'The longer you climb, the harder the questions get',
             'Hit with no quickdraws clipped = game over',
             '← → or A / D · hold left / right on touch',
